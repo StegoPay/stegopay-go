@@ -7,8 +7,8 @@ the keys. Standard library only.
 go get github.com/StegoPay/sdk/go
 ```
 
-Environment: `STEGOPAY_API_KEY`, `STEGOPAY_API_URL` (`https://api.stegopay.com`), `STEGOPAY_WEBHOOK_SECRET`,
-and `STEGOPAY_WITHDRAWAL_SECRET` if you send payouts.
+Environment: `STEGOPAY_API_KEY`, `STEGOPAY_WEBHOOK_SECRET`, and `STEGOPAY_WITHDRAWAL_SECRET` if you send
+payouts. `STEGOPAY_API_URL` is optional (default `https://api.stegopay.com`).
 
 ```go
 import stegopay "github.com/StegoPay/sdk/go"

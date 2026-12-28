@@ -281,3 +281,22 @@ func TestWebhookHandler(t *testing.T) {
 		t.Fatalf("calls %v", called)
 	}
 }
+
+func TestNewDefaultsTheAPIURL(t *testing.T) {
+	t.Setenv("STEGOPAY_API_KEY", "")
+	t.Setenv("STEGOPAY_API_URL", "")
+	if _, err := New("", ""); err == nil {
+		t.Fatal("want an error without a key")
+	}
+	for _, c := range []struct{ arg, env, want string }{
+		{"", "", "https://api.stegopay.com"},
+		{"", "https://env.example/", "https://env.example"},
+		{"https://arg.example", "https://env.example", "https://arg.example"},
+	} {
+		t.Setenv("STEGOPAY_API_URL", c.env)
+		got, err := New("k", c.arg)
+		if err != nil || got.BaseURL != c.want {
+			t.Fatalf("New(%q) with env %q: %v, %v", c.arg, c.env, got, err)
+		}
+	}
+}

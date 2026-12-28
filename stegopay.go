@@ -1,6 +1,6 @@
 // Package stegopay is the Go client for the StegoPay API: crypto checkout and deposits where you keep the keys.
 //
-//	client, err := stegopay.New("", "") // STEGOPAY_API_KEY, STEGOPAY_API_URL
+//	client, err := stegopay.New("", "") // STEGOPAY_API_KEY
 //	p, err := client.Payments.Create(ctx, stegopay.CreatePaymentParams{AmountUSD: "49.99", OrderID: "o_1"})
 //	// send the customer to p.CheckoutURL; mark the order paid from the payment.paid webhook (VerifyWebhook)
 //
@@ -22,7 +22,10 @@ import (
 )
 
 // Version of this SDK.
-const Version = "0.1.0"
+const Version = "0.1.1"
+
+// DefaultBaseURL is used when neither New nor STEGOPAY_API_URL gives an API URL.
+const DefaultBaseURL = "https://api.stegopay.com"
 
 // Client talks to the StegoPay API. Make one with New and share it.
 type Client struct {
@@ -35,7 +38,8 @@ type Client struct {
 	Withdrawals *WithdrawalsService
 }
 
-// New makes a client. Empty arguments fall back to STEGOPAY_API_KEY and STEGOPAY_API_URL.
+// New makes a client. Empty arguments fall back to STEGOPAY_API_KEY and STEGOPAY_API_URL,
+// then the URL to DefaultBaseURL.
 func New(apiKey, baseURL string) (*Client, error) {
 	if apiKey == "" {
 		apiKey = os.Getenv("STEGOPAY_API_KEY")
@@ -47,7 +51,7 @@ func New(apiKey, baseURL string) (*Client, error) {
 		return nil, errors.New("stegopay: missing API key (or STEGOPAY_API_KEY)")
 	}
 	if baseURL == "" {
-		return nil, errors.New("stegopay: missing base URL (or STEGOPAY_API_URL)")
+		baseURL = DefaultBaseURL
 	}
 	c := &Client{APIKey: apiKey, BaseURL: strings.TrimRight(baseURL, "/"), HTTPClient: &http.Client{Timeout: 15 * time.Second}}
 	c.Payments = &PaymentsService{c}
