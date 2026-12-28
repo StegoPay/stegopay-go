@@ -4,14 +4,14 @@ Go client for [StegoPay](https://stegopay.com): crypto checkout, deposit address
 the keys. Standard library only.
 
 ```sh
-go get github.com/StegoPay/sdk/go
+go get github.com/StegoPay/stegopay-go
 ```
 
 Environment: `STEGOPAY_API_KEY`, `STEGOPAY_WEBHOOK_SECRET`, and `STEGOPAY_WITHDRAWAL_SECRET` if you send
 payouts. `STEGOPAY_API_URL` is optional (default `https://api.stegopay.com`).
 
 ```go
-import stegopay "github.com/StegoPay/sdk/go"
+import stegopay "github.com/StegoPay/stegopay-go"
 
 client, err := stegopay.New("", "") // reads the environment
 p, err := client.Payments.Create(ctx, stegopay.CreatePaymentParams{AmountUSD: "49.99", OrderID: "o_1"})

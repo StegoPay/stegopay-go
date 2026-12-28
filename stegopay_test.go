@@ -48,7 +48,7 @@ type withdrawalVectors struct {
 
 func load(t *testing.T, name string, v any) {
 	t.Helper()
-	b, err := os.ReadFile("../fixtures/" + name)
+	b, err := os.ReadFile("fixtures/" + name)
 	if err != nil {
 		t.Fatal(err)
 	}
