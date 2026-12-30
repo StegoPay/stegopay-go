@@ -16,6 +16,7 @@ import stegopay "github.com/StegoPay/stegopay-go"
 client, err := stegopay.New("", "") // reads the environment
 p, err := client.Payments.Create(ctx, stegopay.CreatePaymentParams{AmountUSD: "49.99", OrderID: "o_1"})
 // redirect the customer to p.CheckoutURL
+// optional: Appearance: map[string]any{"accent": "#2340c7", "theme": "dark"} changes how this checkout looks
 
 // Mark the order paid from the webhook, never from the browser redirect.
 http.Handle("/webhooks/stegopay", stegopay.WebhookHandler("", func(r *http.Request, e *stegopay.WebhookEvent) error {

@@ -22,7 +22,7 @@ import (
 )
 
 // Version of this SDK.
-const Version = "0.1.1"
+const Version = "0.1.2"
 
 // DefaultBaseURL is used when neither New nor STEGOPAY_API_URL gives an API URL.
 const DefaultBaseURL = "https://api.stegopay.com"
@@ -140,6 +140,9 @@ type CreatePaymentParams struct {
 	Metadata    map[string]any `json:"metadata,omitempty"`
 	// Limit the coins offered, e.g. []string{"USDT-TRON", "USDC-BASE"}.
 	Assets []string `json:"assets,omitempty"`
+	// Appearance changes how this checkout looks, on top of the design saved in the dashboard: logo (https URL),
+	// accent and background ("#rrggbb"), theme, font, radius (0 to 24), layout and panel. nil means the default.
+	Appearance map[string]any `json:"appearance,omitempty"`
 }
 
 // Payment is a hosted-checkout payment. Amounts are base units of Asset, as strings.
