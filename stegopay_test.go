@@ -192,6 +192,11 @@ func TestPaymentsCreateGetList(t *testing.T) {
 	if len(got.body) != 2 || got.body["amount_usd"] != "49.99" || got.body["order_id"] != "o1" {
 		t.Fatalf("body %v", got.body)
 	}
+	look := map[string]any{"accent": "#2340c7", "logo": nil}
+	_, _ = c.Payments.Create(context.Background(), CreatePaymentParams{AmountUSD: "1.00", Appearance: look})
+	if sent, ok := got.body["appearance"].(map[string]any); !ok || len(sent) != 2 || sent["accent"] != "#2340c7" || sent["logo"] != nil {
+		t.Fatalf("body %v", got.body)
+	}
 	_, _ = c.Payments.Get(context.Background(), "pay/1")
 	if got.path != "/v1/payments/pay%2F1" {
 		t.Fatalf("path %s", got.path)
